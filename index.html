@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: 12 Đôi Dây Thần Kinh Sọ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0F172A; /* Slate 900 */
+            --bg-card: rgba(30, 41, 59, 0.5); /* Slate 800 with transparency */
+            --primary: #22D3EE; /* Cyan 400 */
+            --secondary: #F472B6; /* Pink 400 */
+            --accent: #FBBF24; /* Amber 400 */
+            --text-light: #F1F5F9; /* Slate 100 */
+            --text-dark: #94A3B8; /* Slate 400 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            max-height: 400px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-number {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--primary);
+        }
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .flow-item {
+            background-color: rgba(15, 23, 42, 0.7);
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            width: 90%;
+            max-width: 300px;
+            border: 2px solid var(--primary);
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+        .text-accent {
+            color: var(--accent);
+        }
+        .animated-icon {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin: 0 auto 1rem;
+        }
+        .eye {
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        .pupil {
+            width: 25px;
+            height: 25px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: move-pupil 8s infinite ease-in-out;
+        }
+        @keyframes move-pupil {
+            0%, 100% { transform: translate(-50%, -50%); }
+            10% { transform: translate(0, -100%); } /* Up */
+            25% { transform: translate(100%, -50%); } /* Right */
+            40% { transform: translate(0, 0); } /* Down */
+            55% { transform: translate(-100%, -50%); } /* Left */
+            70% { transform: translate(-50%, -50%); } /* Center */
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-16 fade-in-section">
+            <h1 class="text-5xl md:text-7xl font-black mb-4 gradient-text">Hành Trình Khám Phá 12 Đôi Dây Thần Kinh Sọ</h1>
+            <p class="text-lg md:text-xl text-text-dark">Một góc nhìn trực quan, hiện đại về hệ thống thần kinh trung tâm</p>
+        </header>
+
+        <main>
+            <section id="introduction" class="mb-20 fade-in-section">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-1 text-center glass-card">
+                        <p class="text-lg mb-2 text-text-dark">Tổng số</p>
+                        <div class="stat-number">12</div>
+                        <p class="text-xl font-bold">Đôi Dây Thần Kinh</p>
+                        <p class="text-sm mt-2 text-text-dark">Cầu nối vital giữa não bộ và các cơ quan đầu, cổ, và hơn thế nữa.</p>
+                    </div>
+                    <div class="md:col-span-2 glass-card">
+                        <h2 class="text-3xl font-bold mb-4">Phân Loại Theo Chức Năng</h2>
+                        <p class="mb-4 text-text-dark">Mỗi dây thần kinh sọ giữ một vai trò chuyên biệt: Cảm giác, Vận động, hoặc Hỗn hợp. Biểu đồ donut dưới đây tóm tắt sự phân bổ này, cho thấy sự cân bằng giữa các chức năng trong hệ thống.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="nerveTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="functional-components" class="mb-20 glass-card fade-in-section">
+                <h2 class="text-3xl font-bold mb-4 text-center">Bản Thiết Kế Sợi Thần Kinh</h2>
+                <p class="text-center max-w-3xl mx-auto mb-8 text-text-dark">Bên trong mỗi dây thần kinh là một tổ hợp phức tạp của các loại sợi chức năng. Biểu đồ này phân tích "thành phần" của 12 đôi dây, cho thấy số lượng dây chứa từng loại sợi cụ thể, từ vận động cơ vân đến cảm giác vị giác.</p>
+                <div class="chart-container h-96">
+                    <canvas id="functionalComponentsChart"></canvas>
+                </div>
+            </section>
+            
+            <section id="eye-movers" class="mb-20 glass-card fade-in-section">
+                 <h2 class="text-3xl font-bold text-center mb-8">Bộ Ba Vận Nhãn: Vũ Điệu Của Ánh Nhìn (III, IV, VI)</h2>
+                 <p class="text-center max-w-3xl mx-auto mb-10 text-text-dark">Thần kinh III, IV, và VI là một đội ngũ hoàn hảo, điều khiển mọi cử động tinh vi của nhãn cầu. Sự phối hợp của chúng tạo nên một vũ điệu uyển chuyển, cho phép chúng ta khám phá thế giới bằng ánh mắt.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                     <div>
+                         <div class="animated-icon"><div class="eye"><div class="pupil"></div></div></div>
+                         <h3 class="text-2xl font-bold mb-2 text-primary">III. Vận nhãn</h3>
+                         <p class="text-text-dark">Nhạc trưởng chính, điều khiển hầu hết các cơ, nâng mi và co đồng tử.</p>
+                     </div>
+                     <div>
+                         <div class="animated-icon"><div class="eye"><div class="pupil" style="animation-delay: -2s;"></div></div></div>
+                         <h3 class="text-2xl font-bold mb-2 text-secondary">IV. Ròng rọc</h3>
+                         <p class="text-text-dark">Chuyên gia liếc xuống và xoay trong, nhờ vào cơ chéo trên độc nhất.</p>
+                     </div>
+                     <div>
+                         <div class="animated-icon"><div class="eye"><div class="pupil" style="animation-delay: -4s;"></div></div></div>
+                         <h3 class="text-2xl font-bold mb-2 text-accent">VI. Giạng</h3>
+                         <p class="text-text-dark">Đảm nhiệm vai trò liếc ngoài, mở rộng tầm nhìn sang hai bên.</p>
+                     </div>
+                 </div>
+            </section>
+
+            <section id="trigeminal" class="mb-20 fade-in-section">
+                <h2 class="text-3xl font-bold text-center mb-8">Thần Kinh V: Sinh Ba - Ma Trận Cảm Giác Của Mặt</h2>
+                <p class="text-center max-w-3xl mx-auto mb-10 text-text-dark">Là dây thần kinh sọ lớn nhất, TK Sinh Ba phân thành ba nhánh chính, tạo thành một mạng lưới cảm giác dày đặc cho toàn bộ khuôn mặt và vận động cho các cơ nhai mạnh mẽ.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flowchart p-6 glass-card">
+                        <h3 class="text-xl font-bold text-primary">V1: Mắt</h3>
+                        <div class="flow-item">Cảm giác trán, da đầu, mí trên, giác mạc</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item font-mono text-accent">Khe ổ mắt trên</div>
+                    </div>
+                    <div class="flowchart p-6 glass-card">
+                        <h3 class="text-xl font-bold text-secondary">V2: Hàm trên</h3>
+                        <div class="flow-item">Cảm giác mí dưới, má, môi trên, răng hàm trên</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item font-mono text-accent">Lỗ tròn</div>
+                    </div>
+                    <div class="flowchart p-6 glass-card">
+                        <h3 class="text-xl font-bold text-accent">V3: Hàm dưới</h3>
+                        <div class="flow-item">Cảm giác môi dưới, cằm, răng hàm dưới & Vận động cơ nhai</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item font-mono text-accent">Lỗ bầu dục</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="facial" class="mb-20 glass-card fade-in-section">
+                <h2 class="text-3xl font-bold text-center mb-8">Thần Kinh VII: Mặt - Kiến Trúc Sư Của Biểu Cảm</h2>
+                <p class="text-center max-w-3xl mx-auto mb-10 text-text-dark">Với đường đi phức tạp như một mê cung trong xương đá, TK Mặt điều khiển nụ cười, cái nhíu mày, vị giác và cả những giọt nước mắt.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                     <div>
+                        <h3 class="text-xl font-bold mb-4 text-center text-primary">Mê Cung Xương Đá</h3>
+                        <div class="flowchart">
+                             <div class="flow-item text-sm">Ống tai trong</div>
+                             <div class="flow-arrow">↓</div>
+                             <div class="flow-item text-sm">Hạch gối (Tách TK Đá lớn)</div>
+                             <div class="flow-arrow">↓</div>
+                             <div class="flow-item text-sm">Hòm nhĩ (Tách Thừng nhĩ)</div>
+                             <div class="flow-arrow">↓</div>
+                             <div class="flow-item text-sm">Lỗ trâm chũm</div>
+                        </div>
+                     </div>
+                     <div>
+                        <h3 class="text-xl font-bold mb-4 text-center text-secondary">Liệt Mặt: Trung Ương vs. Ngoại Biên</h3>
+                        <div class="chart-container h-80">
+                            <canvas id="facialPalsyChart"></canvas>
+                        </div>
+                        <p class="text-sm text-center mt-2 text-text-dark">Liệt trung ương (UMN) "tha" cho phần trán do cơ chế chi phối kép từ vỏ não.</p>
+                     </div>
+                 </div>
+            </section>
+
+            <section id="lower-cns" class="mb-16 fade-in-section">
+                 <h2 class="text-3xl font-bold text-center mb-8">Bộ Tứ Quyền Lực Vùng Cổ: IX, X, XI, XII</h2>
+                 <p class="text-center max-w-3xl mx-auto mb-10 text-text-dark">Nhóm các dây thần kinh này là những người hùng thầm lặng, điều khiển các chức năng thiết yếu như nuốt, nói, hoạt động của các cơ quan nội tạng và cử động của đầu, vai, lưỡi.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                     <div class="glass-card text-center">
+                         <h3 class="text-2xl font-bold mb-2 text-primary">IX</h3>
+                         <p class="font-semibold mb-2">Lưỡi hầu</p>
+                         <p class="text-sm text-text-dark">Vị giác 1/3 sau lưỡi, phản xạ nôn, tuyến mang tai.</p>
+                     </div>
+                     <div class="glass-card text-center">
+                         <h3 class="text-2xl font-bold mb-2 text-secondary">X</h3>
+                         <p class="font-semibold mb-2">Lang thang</p>
+                         <p class="text-sm text-text-dark">"Kẻ lang thang" vĩ đại, chi phối các tạng từ cổ đến bụng.</p>
+                     </div>
+                     <div class="glass-card text-center">
+                         <h3 class="text-2xl font-bold mb-2 text-accent">XI</h3>
+                         <p class="font-semibold mb-2">Phụ</p>
+                         <p class="text-sm text-text-dark">Sức mạnh của vai và cổ, giúp quay đầu và nhún vai.</p>
+                     </div>
+                     <div class="glass-card text-center">
+                         <h3 class="text-2xl font-bold mb-2 text-primary">XII</h3>
+                         <p class="font-semibold mb-2">Hạ thiệt</p>
+                         <p class="text-sm text-text-dark">Bậc thầy của lưỡi, điều khiển mọi cử động để nói và nuốt.</p>
+                     </div>
+                 </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-20 pt-8 border-t border-slate-700 fade-in-section">
+            <p class="text-base font-semibold text-text-light">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const chartColors = {
+            primary: '#22D3EE',
+            secondary: '#F472B6',
+            accent: '#FBBF24',
+            light: '#F1F5F9',
+            dark: '#94A3B8',
+            bg: '#0F172A'
+        };
+
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    },
+                    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+                    titleFont: { size: 14, weight: 'bold' },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 8,
+                    borderColor: chartColors.primary,
+                    borderWidth: 1
+                }
+            }
+        };
+
+        function createGradient(ctx, colors) {
+            const gradient = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
+            gradient.addColorStop(0, colors[0]);
+            gradient.addColorStop(1, colors[1]);
+            return gradient;
+        }
+
+        const ctxDoughnut = document.getElementById('nerveTypeChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hỗn hợp (V, VII, IX, X)', 'Vận động (III, IV, VI, XI, XII)', 'Cảm giác (I, II, VIII)'],
+                datasets: [{
+                    label: 'Phân loại chức năng',
+                    data: [4, 5, 3],
+                    backgroundColor: [chartColors.primary, chartColors.secondary, chartColors.accent],
+                    borderColor: chartColors.bg,
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: chartColors.light, font: { size: 14 } }
+                    },
+                    title: { display: false }
+                }
+            }
+        });
+
+        const ctxBar = document.getElementById('functionalComponentsChart').getContext('2d');
+        const barGradient = createGradient(ctxBar, [chartColors.primary, chartColors.secondary]);
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Vận động thân thể (GSE)', 'Vận động tạng chung (GVE)', 'Vận động tạng đặc biệt (SVE)', 'Cảm giác thân thể (GSA)', 'Cảm giác tạng chung (GVA)', 'Cảm giác tạng đặc biệt (SVA)'],
+                datasets: [{
+                    label: 'Số lượng dây thần kinh',
+                    data: [4, 4, 5, 4, 3, 4], 
+                    backgroundColor: barGradient,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: chartColors.dark, stepSize: 1 }, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
+                    y: { ticks: { color: chartColors.light, font: {size: 12} }, grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: false }
+                }
+            }
+        });
+        
+        const ctxFacial = document.getElementById('facialPalsyChart').getContext('2d');
+        new Chart(ctxFacial, {
+            type: 'bar',
+            data: {
+                labels: ['Cơ Trán', 'Cơ Vòng Mắt', 'Cơ Gò Má', 'Cơ Vòng Môi'],
+                datasets: [
+                    {
+                        label: 'Liệt Ngoại Biên (LMN)',
+                        data: [100, 100, 100, 100],
+                        backgroundColor: chartColors.primary,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Liệt Trung Ương (UMN)',
+                        data: [20, 30, 100, 100],
+                        backgroundColor: chartColors.secondary,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: chartColors.dark, callback: (value) => value + '%' },
+                        title: { display: true, text: 'Mức độ liệt', color: chartColors.light },
+                        grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                    },
+                    x: { ticks: { color: chartColors.light }, grid: { display: false } }
+                },
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    title: { display: false },
+                    legend: { labels: { color: chartColors.light } }
+                }
+            }
+        });
+        
+        // Scroll animation
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
